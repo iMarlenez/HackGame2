@@ -1,5 +1,4 @@
-﻿using NetworkHackGame.Core;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,9 +10,7 @@ using хакеры_анастасися_и_юлясися;
 
 namespace NetworkHackGame
 {
-    /// <summary>
-    /// Игровое окно - управляет UI и подписывается на события от GameSession
-    /// </summary>
+    
     public partial class GameWindow : Window
     {
         private GameSession _gameSession;
@@ -93,9 +90,7 @@ namespace NetworkHackGame
             _gameSession.Start();
         }
 
-        /// <summary>
-        /// Рисование фоновой сетки
-        /// </summary>
+        
         private void DrawGrid()
         {
             if (_gameSession == null) return;
@@ -142,9 +137,7 @@ namespace NetworkHackGame
             }
         }
 
-        /// <summary>
-        /// Рисование узлов
-        /// </summary>
+        
         private void DrawNodes()
         {
             if (_gameSession == null) return;
@@ -194,9 +187,7 @@ namespace NetworkHackGame
             }
         }
 
-        /// <summary>
-        /// Рисование вирусов
-        /// </summary>
+        
         private void DrawViruses()
         {
             if (_gameSession == null) return;
@@ -237,9 +228,7 @@ namespace NetworkHackGame
             }
         }
 
-        /// <summary>
-        /// Анимация пульсации для вируса
-        /// </summary>
+        
         private void CreatePulseAnimation(Ellipse ellipse)
         {
             DoubleAnimation scaleAnimation = new DoubleAnimation
@@ -259,9 +248,7 @@ namespace NetworkHackGame
             scaleTransform.BeginAnimation(ScaleTransform.ScaleYProperty, scaleAnimation);
         }
 
-        /// <summary>
-        /// Обработчик события движения вируса
-        /// </summary>
+        
         private void OnVirusMoved(object sender, VirusMovedEventArgs e)
         {
             Dispatcher.Invoke(() =>
@@ -274,9 +261,7 @@ namespace NetworkHackGame
             });
         }
 
-        /// <summary>
-        /// Обработчик касания провода вирусом
-        /// </summary>
+        
         private void OnWireTouched(object sender, WireTouchedEventArgs e)
         {
             Dispatcher.Invoke(() =>
@@ -314,9 +299,7 @@ namespace NetworkHackGame
             });
         }
 
-        /// <summary>
-        /// Обработчик обновления таймера
-        /// </summary>
+       
         private void OnTimerTick(object sender, TimerTickEventArgs e)
         {
             Dispatcher.Invoke(() =>
@@ -331,9 +314,7 @@ namespace NetworkHackGame
             });
         }
 
-        /// <summary>
-        /// Обработчик завершения уровня
-        /// </summary>
+       
         private void OnLevelCompleted(object sender, LevelCompletedEventArgs e)
         {
             Dispatcher.Invoke(() =>
@@ -353,9 +334,7 @@ namespace NetworkHackGame
             });
         }
 
-        /// <summary>
-        /// Обработчик соединения провода
-        /// </summary>
+        
         private void OnWireConnected(object sender, WireConnectedEventArgs e)
         {
             Dispatcher.Invoke(() =>
