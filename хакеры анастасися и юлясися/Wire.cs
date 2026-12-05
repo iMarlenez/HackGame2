@@ -6,8 +6,6 @@ using System.Threading.Tasks;
 
 namespace хакеры_анастасися_и_юлясися
 {
-    namespace NetworkHackGame.Core
-    {
         public class Wire : GameObject
         {
             private Node _startNode;
@@ -66,4 +64,4 @@ namespace хакеры_анастасися_и_юлясися
             }
         }
     }
-}
+
