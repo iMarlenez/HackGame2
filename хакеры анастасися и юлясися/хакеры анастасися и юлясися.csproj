@@ -55,6 +55,8 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="GameEvents.cs" />
+    <Compile Include="GridMap.cs" />
     <Compile Include="Virus.cs" />
     <Compile Include="Wire.cs" />
     <Page Include="MainWindow.xaml">
