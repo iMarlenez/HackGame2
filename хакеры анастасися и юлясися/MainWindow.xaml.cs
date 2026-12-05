@@ -1,28 +1,50 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
-namespace хакеры_анастасися_и_юлясися
+namespace NetworkHackGame
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void StartButton_Click(object sender, RoutedEventArgs e)
+        {
+            
+            int virusCount = 3;
+            int timeLimit = 60;
+
+            switch (DifficultyComboBox.SelectedIndex)
+            {
+                case 0: 
+                    virusCount = 2;
+                    timeLimit = 90;
+                    break;
+                case 1: 
+                    virusCount = 3;
+                    timeLimit = 60;
+                    break;
+                case 2: 
+                    virusCount = 5;
+                    timeLimit = 45;
+                    break;
+            }
+
+            
+            GameWindow gameWindow = new GameWindow(virusCount, timeLimit);
+            gameWindow.Show();
+
+            
+            this.Hide();
+
+            
+            gameWindow.Closed += (s, args) => this.Show();
+        }
+
+        private void ExitButton_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
         }
     }
 }
