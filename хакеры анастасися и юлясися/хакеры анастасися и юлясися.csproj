@@ -56,6 +56,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="GameEvents.cs" />
+    <Compile Include="GameSession.cs" />
     <Compile Include="GridMap.cs" />
     <Compile Include="Virus.cs" />
     <Compile Include="Wire.cs" />
