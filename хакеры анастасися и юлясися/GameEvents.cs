@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using хакеры_анастасися_и_юлясися.NetworkHackGame.Core;
+using хакеры_анастасися_и_юлясися;
 
 namespace хакеры_анастасися_и_юлясися
 {

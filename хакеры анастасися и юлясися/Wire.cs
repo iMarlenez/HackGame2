@@ -44,7 +44,7 @@ namespace хакеры_анастасися_и_юлясися
             public override void Update(double deltaTime)
             {
             }
-            public bool IntersectsWithPoint(double px, double py, double threshold = 10.0)
+            public bool IntersectsWithPoint(double px, double py, double threshold = 20.0)
             {
                 if (_startNode == null || _endNode == null) return false;
 
@@ -53,15 +53,31 @@ namespace хакеры_анастасися_и_юлясися
                 double x2 = _endNode.X;
                 double y2 = _endNode.Y;
 
-                double lineLength = Math.Sqrt(Math.Pow(x2 - x1, 2) + Math.Pow(y2 - y1, 2));
-                if (lineLength == 0) return false;
+            double dx = x2 - x1;
+            double dy = y2 - y1;
 
-                double distance = Math.Abs((y2 - y1) * px - (x2 - x1) * py + x2 * y1 - y2 * x1) / lineLength;
-
-                double dotProduct = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / (lineLength * lineLength);
-
-                return distance < threshold && dotProduct >= 0 && dotProduct <= 1;
+            
+            if (dx == 0 && dy == 0)
+            {
+                double dist = Math.Sqrt((px - x1) * (px - x1) + (py - y1) * (py - y1));
+                return dist <= threshold;
             }
+
+            
+            double t = ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy);
+
+            
+            t = Math.Max(0, Math.Min(1, t));
+
+           
+            double closestX = x1 + t * dx;
+            double closestY = y1 + t * dy;
+
+            
+            double distance = Math.Sqrt((px - closestX) * (px - closestX) + (py - closestY) * (py - closestY));
+
+            return distance <= threshold;
         }
     }
+}
 

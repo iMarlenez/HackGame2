@@ -49,8 +49,8 @@ namespace NetworkHackGame
         private void InitializeGame()
         {
             
-            double availableWidth = GameCanvas.ActualWidth - 40; 
-            double availableHeight = GameCanvas.ActualHeight - 40;
+            double availableWidth = GameCanvas.ActualWidth - 100; 
+            double availableHeight = GameCanvas.ActualHeight - 100;
 
             int gridRows = 8;
             int gridCols = 10;
@@ -59,7 +59,11 @@ namespace NetworkHackGame
             double cellSizeByHeight = availableHeight / gridRows;
             int cellSize = (int)Math.Min(cellSizeByWidth, cellSizeByHeight);
 
-           
+            double gridWidth = gridCols * cellSize;
+            double gridHeight = gridRows * cellSize;
+            _offsetX = (GameCanvas.ActualWidth - gridWidth) / 2;
+            _offsetY = (GameCanvas.ActualHeight - gridHeight) / 2;
+
             _gameSession = new GameSession(
                 gridRows: gridRows,
                 gridCols: gridCols,
@@ -67,7 +71,9 @@ namespace NetworkHackGame
                 canvasWidth: GameCanvas.ActualWidth,
                 canvasHeight: GameCanvas.ActualHeight,
                 virusCount: _virusCount,
-                timeLimitSeconds: _timeLimit
+                timeLimitSeconds: _timeLimit,
+                offsetX: _offsetX,
+                offsetY: _offsetY
             );
 
             
@@ -98,13 +104,6 @@ namespace NetworkHackGame
             var gridMap = _gameSession.GridMap;
             SolidColorBrush gridBrush = new SolidColorBrush(Color.FromRgb(0x1A, 0x1A, 0x1A));
 
-            
-            double gridWidth = gridMap.Cols * gridMap.CellSize;
-            double gridHeight = gridMap.Rows * gridMap.CellSize;
-            _offsetX = (GameCanvas.ActualWidth - gridWidth) / 2;
-            _offsetY = (GameCanvas.ActualHeight - gridHeight) / 2;
-
-            
             for (int col = 0; col <= gridMap.Cols; col++)
             {
                 Line line = new Line
@@ -178,8 +177,8 @@ namespace NetworkHackGame
                     };
                 }
 
-                Canvas.SetLeft(ellipse, _offsetX + node.X - 10);
-                Canvas.SetTop(ellipse, _offsetY + node.Y - 10);
+                Canvas.SetLeft(ellipse, node.X - 10);
+                Canvas.SetTop(ellipse, node.Y - 10);
                 Canvas.SetZIndex(ellipse, 10);
 
                 GameCanvas.Children.Add(ellipse);
@@ -261,44 +260,49 @@ namespace NetworkHackGame
             });
         }
 
-        
+
         private void OnWireTouched(object sender, WireTouchedEventArgs e)
         {
             Dispatcher.Invoke(() =>
             {
+                System.Diagnostics.Debug.WriteLine($"UI: OnWireTouched called for Wire ID: {e.Wire.Id}");
+                System.Diagnostics.Debug.WriteLine($"    Wire coords: ({e.Wire.StartNode?.X}, {e.Wire.StartNode?.Y}) -> ({e.Wire.EndNode?.X}, {e.Wire.EndNode?.Y})");
+                System.Diagnostics.Debug.WriteLine($"    Total wires in dictionary: {_wireVisuals.Count}");
+
+                foreach (var kvp in _wireVisuals)
+                {
+                    System.Diagnostics.Debug.WriteLine($"    Dictionary wire ID: {kvp.Key}, Visual: ({kvp.Value.X1}, {kvp.Value.Y1}) -> ({kvp.Value.X2}, {kvp.Value.Y2})");
+                }
+
                 if (_wireVisuals.TryGetValue(e.Wire.Id, out Line line))
                 {
-                    
+                    System.Diagnostics.Debug.WriteLine($"    FOUND! Changing visual: ({line.X1}, {line.Y1}) -> ({line.X2}, {line.Y2})");
+
+                    line.BeginAnimation(Line.OpacityProperty, null);
+
                     line.Stroke = new SolidColorBrush(Color.FromRgb(0xFF, 0x00, 0x00));
+                    line.StrokeDashArray = new DoubleCollection { 5, 5 };
+                    line.Opacity = 0.5;
 
-                    ColorAnimation blinkAnimation = new ColorAnimation
+                    line.Effect = null;
+
+
+                    DoubleAnimation blinkAnimation = new DoubleAnimation
                     {
-                        From = Color.FromRgb(0xFF, 0x00, 0x00),
-                        To = Colors.Transparent,
-                        Duration = TimeSpan.FromSeconds(0.3),
+                        From = 0.5,
+                        To = 0.1,
+                        Duration = TimeSpan.FromSeconds(0.2),
                         AutoReverse = true,
-                        RepeatBehavior = new RepeatBehavior(3)
+                        RepeatBehavior = new RepeatBehavior(4)
                     };
-
-                    SolidColorBrush brush = (SolidColorBrush)line.Stroke;
-                    brush.BeginAnimation(SolidColorBrush.ColorProperty, blinkAnimation);
-
-                    
-                    System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer
-                    {
-                        Interval = TimeSpan.FromSeconds(1)
-                    };
-                    timer.Tick += (s, args) =>
-                    {
-                        GameCanvas.Children.Remove(line);
-                        _wireVisuals.Remove(e.Wire.Id);
-                        timer.Stop();
-                    };
-                    timer.Start();
+                    line.BeginAnimation(Line.OpacityProperty, blinkAnimation);
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine($"    ERROR! Wire ID {e.Wire.Id} NOT FOUND in dictionary!");
                 }
             });
-        }
-
+        }    
        
         private void OnTimerTick(object sender, TimerTickEventArgs e)
         {
@@ -354,10 +358,10 @@ namespace NetworkHackGame
                 {
                     Line line = new Line
                     {
-                        X1 = _offsetX + e.Wire.StartNode.X,
-                        Y1 = _offsetY + e.Wire.StartNode.Y,
-                        X2 = _offsetX + e.Wire.EndNode.X,
-                        Y2 = _offsetY + e.Wire.EndNode.Y,
+                        X1 = e.Wire.StartNode.X,
+                        Y1 = e.Wire.StartNode.Y,
+                        X2 = e.Wire.EndNode.X,
+                        Y2 = e.Wire.EndNode.Y,
                         Stroke = new SolidColorBrush(Color.FromRgb(0x00, 0xFF, 0xFF)),
                         StrokeThickness = 3,
                         Effect = new System.Windows.Media.Effects.DropShadowEffect
@@ -383,7 +387,7 @@ namespace NetworkHackGame
 
             Point pos = e.GetPosition(GameCanvas);
             
-            _selectedNode = _gameSession.GridMap.FindNodeByCoordinates(pos.X - _offsetX, pos.Y - _offsetY);
+            _selectedNode = _gameSession.GridMap.FindNodeByCoordinates(pos.X, pos.Y);
 
             if (_selectedNode != null)
             {
@@ -392,8 +396,8 @@ namespace NetworkHackGame
                
                 _temporaryLine = new Line
                 {
-                    X1 = _offsetX + _selectedNode.X,
-                    Y1 = _offsetY + _selectedNode.Y,
+                    X1 = _selectedNode.X,
+                    Y1 = _selectedNode.Y,
                     X2 = pos.X,
                     Y2 = pos.Y,
                     Stroke = new SolidColorBrush(Color.FromArgb(0x80, 0x00, 0xFF, 0xFF)),
@@ -429,7 +433,7 @@ namespace NetworkHackGame
 
             Point pos = e.GetPosition(GameCanvas);
             
-            Node endNode = _gameSession.GridMap.FindNodeByCoordinates(pos.X - _offsetX, pos.Y - _offsetY);
+            Node endNode = _gameSession.GridMap.FindNodeByCoordinates(pos.X, pos.Y);
 
             if (endNode != null && endNode != _selectedNode)
             {

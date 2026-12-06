@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Верхняя панель (HUD) -->
+       
         <Border Grid.Row="0"
                 Background="#0F0F0F"
                 BorderBrush="{StaticResource NeonCyan}"
@@ -26,7 +26,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Статус -->
+                
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource HackerText}"
                                Text="[STATUS]: "
@@ -36,7 +36,7 @@
                                Text="В процессе взлома..."/>
                 </StackPanel>
 
-                <!-- Таймер -->
+                
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource HackerText}"
                                Text="[TIME]: "
@@ -52,7 +52,7 @@
                     </TextBlock>
                 </StackPanel>
 
-                <!-- Кнопки управления -->
+                
                 <StackPanel Grid.Column="2"
                             Orientation="Horizontal"
                             HorizontalAlignment="Right"
@@ -72,7 +72,7 @@
             </Grid>
         </Border>
 
-        <!-- Игровая область -->
+        
         <Canvas x:Name="GameCanvas"
                 Grid.Row="1"
                 Background="#0A0A0A"
@@ -80,7 +80,7 @@
                 MouseMove="GameCanvas_MouseMove"
                 MouseLeftButtonUp="GameCanvas_MouseLeftButtonUp">
 
-            <!-- Сетка будет нарисована программно -->
+            
         </Canvas>
     </Grid>
 </Window>

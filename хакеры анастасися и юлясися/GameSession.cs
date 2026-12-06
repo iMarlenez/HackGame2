@@ -32,13 +32,11 @@ namespace хакеры_анастасися_и_юлясися
         public Node SourceNode => _sourceNode;
         public Node TargetNode => _targetNode;
 
-        public GameSession(int gridRows, int gridCols, double cellSize, double canvasWidth, double canvasHeight, int virusCount = 3, int timeLimitSeconds = 60)
+        public GameSession(int gridRows, int gridCols, double cellSize, double canvasWidth, double canvasHeight, double offsetX, double offsetY, int virusCount = 3, int timeLimitSeconds = 60)
         {
             _canvasWidth = canvasWidth;
             _canvasHeight = canvasHeight;
 
-            double offsetX = 50;
-            double offsetY = 50;
 
             _gridMap = new GridMap(gridRows, gridCols, cellSize, offsetX, offsetY);
             _viruses = new List<Virus>();
@@ -126,10 +124,12 @@ namespace хакеры_анастасися_и_юлясися
             {
                 if (wire.IsBroken) continue;
 
-                if (wire.IntersectsWithPoint(virus.X, virus.Y, virus.Radius))
+                double detectionRadius = virus.Radius + 10;
+
+                if (wire.IntersectsWithPoint(virus.X, virus.Y, detectionRadius))
                 {
                     wire.IsBroken = true;
-
+                    System.Diagnostics.Debug.WriteLine($"WIRE BROKEN! Virus at ({virus.X:F1}, {virus.Y:F1}), Radius: {detectionRadius}, Wire: ({wire.StartNode?.X}, {wire.StartNode?.Y}) -> ({wire.EndNode?.X}, {wire.EndNode?.Y})");
                     WireTouched?.Invoke(this, new WireTouchedEventArgs(wire, virus));
                 }
             }
