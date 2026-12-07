@@ -46,6 +46,10 @@ namespace хакеры_анастасися_и_юлясися
             _sourceNode = source;
             _targetNode = target;
 
+            int blockedCount = new Random().Next(5, 11);
+            _gridMap.SetRandomBlockedNodes(blockedCount);
+
+
             InitializeViruses(virusCount);
 
             _gameTimer = new DispatcherTimer();

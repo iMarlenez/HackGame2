@@ -164,7 +164,32 @@ namespace NetworkHackGame
                         Opacity = 0.8
                     };
                 }
-               
+                if (node.IsBlocked)
+                {
+                    ellipse.Fill = new SolidColorBrush(Color.FromRgb(0x40, 0x40, 0x40));
+                    ellipse.Stroke = new SolidColorBrush(Color.FromRgb(0x80, 0x80, 0x80));
+                    ellipse.StrokeThickness = 2;
+                    ellipse.Width = 24;
+                    ellipse.Height = 24;
+                }
+                else if (node.IsBlocked)
+                {
+                    
+                    ellipse.Fill = Brushes.Gray;
+                    ellipse.Stroke = Brushes.DarkGray;
+                }
+                else if (node.IsSource)
+                {
+                    ellipse.Fill = new SolidColorBrush(Color.FromRgb(0x00, 0xFF, 0x00));
+                    ellipse.Effect = new System.Windows.Media.Effects.DropShadowEffect
+                    {
+                        Color = Color.FromRgb(0x00, 0xFF, 0x00),
+                        BlurRadius = 15,
+                        ShadowDepth = 0,
+                        Opacity = 0.8
+                    };
+                }
+
                 else if (node.IsTarget)
                 {
                     ellipse.Fill = new SolidColorBrush(Color.FromRgb(0xFF, 0x00, 0x00));

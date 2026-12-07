@@ -76,6 +76,12 @@ namespace хакеры_анастасися_и_юлясися
 
             if (WouldIntersectExistingWires(nodeA, nodeB))
                 return false;
+            
+            if (nodeA.IsBlocked || nodeB.IsBlocked)
+                return false;
+
+            if (PassesThroughBlockedNode(nodeA, nodeB))
+                return false;
 
             Wire wire = new Wire(nodeA, nodeB);
             _wires.Add(wire);
@@ -83,6 +89,35 @@ namespace хакеры_анастасися_и_юлясися
             nodeB.IsConnected = true;
 
             return true;
+        }
+        private bool PassesThroughBlockedNode(Node nodeA, Node nodeB)
+        {
+            if (nodeA.Row == nodeB.Row)
+            {
+                int row = nodeA.Row;
+                int colStart = Math.Min(nodeA.Col, nodeB.Col);
+                int colEnd = Math.Max(nodeA.Col, nodeB.Col);
+
+                for (int col = colStart + 1; col < colEnd; col++)
+                {
+                    if (_nodes[row, col].IsBlocked)
+                        return true;
+                }
+            }
+            else if (nodeA.Col == nodeB.Col)
+            {
+                int col = nodeA.Col;
+                int rowStart = Math.Min(nodeA.Row, nodeB.Row);
+                int rowEnd = Math.Max(nodeA.Row, nodeB.Row);
+
+                for (int row = rowStart + 1; row < rowEnd; row++)
+                {
+                    if (_nodes[row, col].IsBlocked)
+                        return true;
+                }
+            }
+
+            return false;
         }
 
         private bool WouldIntersectExistingWires(Node nodeA, Node nodeB)
@@ -144,5 +179,25 @@ namespace хакеры_анастасися_и_юлясися
 
             return (source, target);
         }
+        public void SetRandomBlockedNodes(int count)
+        {
+            Random rand = new Random();
+            int placed = 0;
+
+            while (placed < count)
+            {
+                int row = rand.Next(_rows);
+                int col = rand.Next(_cols);
+                Node node = _nodes[row, col];
+
+                if (!node.IsSource && !node.IsTarget && !node.IsBlocked)
+                {
+                    node.IsBlocked = true;
+                    placed++;
+                }
+            }
+        }
+
     }
+
 }

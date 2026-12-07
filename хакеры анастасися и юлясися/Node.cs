@@ -11,6 +11,7 @@ namespace хакеры_анастасися_и_юлясися
         private bool _isSource;
         private bool _isTarget;
         private bool _isConnected;
+        public bool IsBlocked { get; set; }
 
         public bool IsSource
         {
